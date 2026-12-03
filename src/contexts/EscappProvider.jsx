@@ -13,6 +13,7 @@ import React, { createContext, useContext, useEffect, useRef, useState } from "r
 import i18n from "../i18n.jsx";
 import { makeServer } from "../server.jsx";
 import { ESCAPP_CLIENT_SETTINGS, ESCAPP_PUZZLES } from "../constants/escapp.js";
+import { dismissBootScreen } from "../boot.js";
 
 const SUPPORTED_LOCALES = ["en", "es", "sr", "fi"];
 
@@ -182,6 +183,11 @@ export const EscappProvider = ({ children }) => {
           }
           syncFromEscapp(client);
           setReady(true);
+          /* The app has something to render now, so the boot screen can go.
+             It sits at z-index 40 and the Escapp client's own dialogs at 9999,
+             so while the participant is logging in they see Escapp's form over
+             a "Loading…" backdrop rather than over a black page. */
+          dismissBootScreen();
         }
       } catch (e) {
         console.warn("Escapp: validate callback failed", e);
