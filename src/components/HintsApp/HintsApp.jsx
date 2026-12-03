@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useRef, useEffect } from "react";
+import { externalHints, withRoomVariables, roomVideo } from "../../content/external.js";
 import "./HintsApp.css";
 // Import OS context for app management (open, close, minimize)
 import { useOS } from "../../contexts/OSProvider";
@@ -105,7 +106,8 @@ export const HintsApp = () => {
    * Get hints for the current language from JSON data
    * Falls back to English if current language not available
    */
-  const langHints = hintsDataRaw[lang] ?? hintsDataRaw["en"] ?? {};
+  const hintsData = externalHints() ?? hintsDataRaw;
+  const langHints = hintsData[lang] ?? hintsData["en"] ?? {};
   /**
    * Get array of hints for the current puzzle
    * Empty array if puzzle has no hints
@@ -288,12 +290,12 @@ export const HintsApp = () => {
               </button>
               {/* Display the context/category of the hint */}
               <div className="hints-clue-context">
-                {currentHints[selectedContext].context}
+                {withRoomVariables(currentHints[selectedContext].context)}
               </div>
               {/* Display the actual clue text */}
               <div className="hints-clue-box">
                 <FaLightbulb className="hints-clue-icon" />
-                <p>{currentHints[selectedContext].clue}</p>
+                <p>{withRoomVariables(currentHints[selectedContext].clue)}</p>
               </div>
             </div>
           )}

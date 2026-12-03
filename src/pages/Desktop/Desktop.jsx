@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { roomVideo } from "../../content/external.js";
 import "./Desktop.css";
 import { MessagesApp } from "../../components/MessagesApp/MessagesApp";
 import { SocialMediaApp } from "../../components/SocialMediaApp/SocialMediaApp";
@@ -91,7 +92,7 @@ export const Desktop = () => {
   const outroVideoSrc = useMemo(() => {
     if (!finalOutcome) return null;
     const suffix = finalOutcome === "success" ? "success" : "fail";
-    return assetPath(`/assets/outro_${suffix}_${outroLanguage}.mp4`);
+    return roomVideo(suffix === 'success' ? 'outroSuccess' : 'outroFail', outroLanguage, assetPath(`/assets/outro_${suffix}_${outroLanguage}.mp4`));
   }, [finalOutcome, outroLanguage]);
 
   // Handler: outro video finished - hand back to Escapp's own completion screen

@@ -126,6 +126,8 @@ export const EscappProvider = ({ children }) => {
 
     // 3. Start the simulated social-network backend for this locale (once).
     if (!_serverStarted) {
+      // The content bundle, if any, is already loaded — main.jsx awaits it
+      // before rendering — so seeding picks it up.
       makeServer({ language: locale });
       _serverStarted = true;
     }

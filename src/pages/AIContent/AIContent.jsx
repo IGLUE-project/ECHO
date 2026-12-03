@@ -1,4 +1,5 @@
 import "./AIContent.css";
+import { externalChallenge2, roomVideo } from "../../content/external.js";
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
 
@@ -23,13 +24,14 @@ export const AIContent = () => {
   const currentLang = t("langKey");
   const [hasLocalizedVideo, setHasLocalizedVideo] = useState(true);
   const localizedVideoSrc = useMemo(
-    () => assetPath(`/assets/video_IA_${currentLang}.mp4`),
+    () => roomVideo('explainer', currentLang, assetPath(`/assets/video_IA_${currentLang}.mp4`)),
     [currentLang],
   );
 
   // Random sentence (persisted by index in sessionStorage). Changes by language; clamps if index goes out of range
   const gameData = useMemo(() => {
-    const allSentences = aiContent[currentLang] || aiContent.en;
+    const source = externalChallenge2() ?? aiContent;
+    const allSentences = source[currentLang] || source.en;
 
     const storedIdx = sessionStorage.getItem("echo:puzzle2:sentenceIndex");
     let idx;

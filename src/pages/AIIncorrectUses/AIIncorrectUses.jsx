@@ -1,4 +1,5 @@
 import "./AIIncorrectUses.css";
+import { externalChallenge3 } from "../../content/external.js";
 import React, { useEffect, useMemo, useState, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-hot-toast";
@@ -111,7 +112,8 @@ export const AIIncorrectUses = () => {
     const [showCompletionModal, setShowCompletionModal] = useState(false);
     // 3 random cases (selected once per language, persisted by ID)
     const challengeCases = useMemo(() => {
-        const allCases = challengeData[currentLang] || challengeData.en || [];
+        const source = externalChallenge3() ?? challengeData;
+        const allCases = source[currentLang] || source.en || [];
         if (allCases.length <= 3) return allCases;
 
         const selectionKey = `ai-incorrect:caseSelection:${currentLang}`;

@@ -5,6 +5,7 @@ import { en } from './constants/langs/en.js';
 import { es } from './constants/langs/es.js';
 import { sr } from './constants/langs/sr.js';
 import { fi } from './constants/langs/fi.js';
+import { externalLocales, roomVariables } from './content/external.js';
 
 // init i18next
 // detect user language
@@ -44,5 +45,24 @@ i18n
       lookupLocalStorage: 'i18nextLng',
     }
   });
+
+/**
+ * Swap in the interface text from an external content bundle, if one was
+ * loaded, and let every string refer to the room's own settings. Called once
+ * at boot, before the app renders; without a bundle it only does the latter.
+ */
+export function applyExternalLocales() {
+  i18n.options.interpolation = {
+    ...i18n.options.interpolation,
+    defaultVariables: { ...roomVariables() },
+  };
+  const locales = externalLocales();
+  if (!locales) return;
+  for (const [lang, tree] of Object.entries(locales)) {
+    if (!tree) continue;
+    i18n.addResourceBundle(lang, 'translation', tree, true, true);
+  }
+  i18n.options.supportedLngs = Object.keys(locales);
+}
 
 export default i18n;

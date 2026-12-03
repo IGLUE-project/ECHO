@@ -1,5 +1,6 @@
 // Styling
 import "./Home.css";
+import { externalFeed } from "../../content/external.js";
 import React from "react";
 import { useState, useMemo } from "react";
 // Animation library: reveals elements with effect on scroll/mount
@@ -36,7 +37,7 @@ export const Home = () => {
     // Get current language (e.g., 'es', 'en')
     const lang = i18n.language?.slice(0, 2) || "en";
     // Get entries for current language from FeedData.json
-    const entries = feedDataRaw[lang] || [];
+    const entries = (externalFeed() ?? feedDataRaw)[lang] || [];
 
     // Helper: resolve image URL from Excel cell (can be string or hyperlink object)
     const resolveImageUrl = (imageURL) => {

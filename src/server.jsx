@@ -8,6 +8,7 @@ import { usersFI } from "./backend/db/users_fi.jsx";
 import { postsSR } from "./backend/db/posts_sr.jsx";
 import { usersSR } from "./backend/db/users_sr.jsx";
 import { postsECHO } from "./backend/db/posts_echo.jsx";
+import { externalSeeds } from "./content/external.js";
 import {
   createPostHandler,
   getAllpostsHandler,
@@ -58,7 +59,9 @@ export function makeServer({ environment = "development", language = "es" } = {}
 
   // Obtener los datos según el idioma
   const normalizedLanguage = language.split('-')[0].toLowerCase();
-  const { users, posts } = dataByLanguage[normalizedLanguage] || dataByLanguage.es;
+  const external = externalSeeds(normalizedLanguage);
+  const { users, posts } = external ?? (dataByLanguage[normalizedLanguage] || dataByLanguage.es);
+  const echoPosts = external?.postsECHO ?? postsECHO;
   
   console.log('🔄 Inicializando servidor con idioma:', normalizedLanguage);
   console.log('📊 Usuarios a cargar:', users.length);
@@ -87,7 +90,7 @@ export function makeServer({ environment = "development", language = "es" } = {}
         })
       );
       posts.forEach((item) => server.create("post", { ...item }));
-      postsECHO.forEach((item) => server.create("post", { ...item }));
+      echoPosts.forEach((item) => server.create("post", { ...item }));
       
       console.log('✅ Datos cargados - Usuarios:', server.db.users.length, 'Posts:', server.db.posts.length);
     },

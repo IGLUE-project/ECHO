@@ -1,4 +1,6 @@
 import "./PlayerOnboarding.css";
+import { roomVideo } from "../../content/external.js";
+import { externalFinal } from "../../content/external.js";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-hot-toast";
@@ -46,7 +48,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
 
   // Pre-test statements in selected language with fallback to English
   const statements = useMemo(
-    () => statementsData[selectedLanguage] || statementsData.en || [],
+    () => (externalFinal() ?? statementsData)[selectedLanguage] || (externalFinal() ?? statementsData).en || [],
     [selectedLanguage]
   );
 
@@ -68,7 +70,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
   /**
    * Builds absolute path to intro video file
    */
-  const getVideoPath = (introNumber, language) => assetPath(`/assets/intro${introNumber}_${language}.mp4`);
+  const getVideoPath = (introNumber, language) => roomVideo(`intro${introNumber}`, language, assetPath(`/assets/intro${introNumber}_${language}.mp4`));
 
   /**
    * Asynchronously probes if a video file exists and is loadable.

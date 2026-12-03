@@ -1,4 +1,5 @@
 import React, { useMemo, useState, useEffect, useRef, useCallback } from "react";
+import { roomSetting } from "../../content/external.js";
 import "./SocialMediaApp.css";
 import { useOS } from "../../contexts/OSProvider";
 import { NavRoutes } from "../../Routes/NavRoutes";
@@ -161,7 +162,7 @@ export const SocialMediaApp = ({ mode = "window" }) => {
     event.preventDefault();
     
     // Validate hardcoded credentials
-    const isValid = username === "echo" && password === "MintAI_mod";
+    const isValid = username === roomSetting("credentials.username", "echo") && password === roomSetting("credentials.password", "MintAI_mod");
     
     if (isValid) {
       // Persist login state to sessionStorage
@@ -273,7 +274,7 @@ export const SocialMediaApp = ({ mode = "window" }) => {
                     type={isPasswordVisible ? "text" : "password"}
                     value={password}
                     onChange={(event) => setPassword(event.target.value)}
-                    placeholder="MintAI_mod"
+                    placeholder={roomSetting("credentials.password", "MintAI_mod")}
                     autoComplete="current-password"
                   />
                   

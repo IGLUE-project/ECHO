@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { externalFinal } from "../../content/external.js";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-hot-toast";
 import { useNavigate } from "react-router-dom";
@@ -25,7 +26,7 @@ export const CommunityNote = ({ setIsCreateNewPostClicked, className = "modal-co
 
   // Get statements in current language and shuffle them
   const statements = useMemo(
-    () => (statementsData[currentLang] || statementsData.en || []).sort(() => Math.random() - 0.5),
+    () => ((externalFinal() ?? statementsData)[currentLang] || (externalFinal() ?? statementsData).en || []).sort(() => Math.random() - 0.5),
     [currentLang]
   );
   // Count how many correct statements must be selected
