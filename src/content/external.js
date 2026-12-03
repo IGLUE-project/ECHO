@@ -16,7 +16,7 @@
    so the rest of the app keeps indexing by language exactly as it does now.
    ============================================================ */
 
-const BASE = import.meta.env.BASE_URL || '/';
+const BASE = import.meta.env?.BASE_URL || '/';
 const url = (rel) => `${BASE}content/${rel}`;
 
 /** null until init runs; false when there is no bundle. */
@@ -148,6 +148,21 @@ export function roomVideo(slot, lang, fallback) {
   if (!slots) return fallback;
   return slots[lang] ?? slots[bundle?.base] ?? fallback;
 }
+/**
+ * Where a file the bundle carries actually lives, or null when the path is not
+ * one of the bundle's own.
+ *
+ * Images a teacher uploads are written into the bundle, at content/media/…,
+ * and referenced from the content as "media/<name>.webp" — relative to the
+ * bundle, not to the page. Resolved against the page they would miss the
+ * content/ folder entirely and 404, which is how an uploaded avatar came out
+ * blank while every text edit around it worked.
+ */
+export function bundlePath(relative) {
+  if (!bundle || typeof relative !== 'string') return null;
+  return relative.startsWith('media/') ? `${BASE}content/${relative}` : null;
+}
+
 export const externalRoom = () => (bundle ? bundle.room : null);
 
 /** Each getter returns the bundle's data, or null to keep the built-in one. */
