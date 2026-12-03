@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { roomVideo } from "../../content/external.js";
+import { roomVideo, roomSetting} from "../../content/external.js";
 import "./Desktop.css";
 import { MessagesApp } from "../../components/MessagesApp/MessagesApp";
 import { SocialMediaApp } from "../../components/SocialMediaApp/SocialMediaApp";
@@ -375,7 +375,7 @@ export const Desktop = () => {
           >
             <img
               className="launcher-image launcher-image--echo"
-              src={assetPath("/assets/echo-logo-short.png")}
+              src={assetPath(roomSetting("branding.logoShort", "/assets/echo-logo-short.png"))}
               alt={t("desktop.apps.social")}
             />
             <span className="launcher-label">

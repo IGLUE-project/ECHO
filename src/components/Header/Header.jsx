@@ -6,6 +6,7 @@ import { AttentionSeeker } from "react-awesome-reveal";
 // Import translation hook for multi-language support
 import { useTranslation } from 'react-i18next';
 // Import utility function to resolve asset paths
+import { roomSetting } from "../../content/external.js";
 import { assetPath } from "../../utils/assetPath";
 
 /**
@@ -36,7 +37,9 @@ export const Header = () => {
           Clickable to navigate to home page (/)
         */}
         <img
-          src={assetPath("/assets/echo-logo.png")}
+          /* A logo the room's author uploaded is a path into the content
+             bundle ("media/…"), which only assetPath knows how to find. */
+          src={assetPath(roomSetting("branding.logo", "/assets/echo-logo.png"))}
           alt="ECHO logo"
           className="header-logo"
           onClick={() => navigate("/")}

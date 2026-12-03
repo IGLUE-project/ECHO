@@ -188,7 +188,9 @@ export const SocialMediaApp = ({ mode = "window" }) => {
           {/* Application title with ECHO logo */}
           <div className="window-title">
             <img
-              src={assetPath("/assets/echo-logo.png")}
+              /* The room's own logo when it has one — a bundle may carry an
+                 uploaded file ("media/…"), which assetPath resolves. */
+              src={assetPath(roomSetting("branding.logo", "/assets/echo-logo.png"))}
               alt="ECHO logo"
               onClick={() => navigate("/")}
               className="window-title-logo"
