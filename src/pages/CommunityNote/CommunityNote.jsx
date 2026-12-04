@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { statementAnswer } from "../../utils/statementAnswer.js";
 import { externalFinal } from "../../content/external.js";
 import { useTranslation } from "react-i18next";
 import { toast } from "react-hot-toast";
@@ -79,7 +80,7 @@ export const CommunityNote = ({ setIsCreateNewPostClicked, className = "modal-co
     }
 
     // Answer format: selected statement IDs, ascending, ';'-joined. Escapp verifies.
-    const answer = [...selectedStatements].sort((a, b) => a - b).join(";");
+    const answer = statementAnswer(selectedStatements);
 
     submitChallenge(5, answer, (success) => {
       if (!success) {

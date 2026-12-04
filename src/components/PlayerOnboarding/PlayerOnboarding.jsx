@@ -1,4 +1,5 @@
 import "./PlayerOnboarding.css";
+import { statementAnswer } from "../../utils/statementAnswer.js";
 import { roomVideo } from "../../content/external.js";
 import { externalFinal } from "../../content/external.js";
 import React, { useEffect, useMemo, useRef, useState } from "react";
@@ -53,11 +54,13 @@ export const PlayerOnboarding = ({ onComplete }) => {
   );
 
   // Number of statements player must select correctly in pre-test
+  /* How many statements the player must tick. Counted from the statements this
+     room actually has — a content bundle can carry a different set — rather
+     than from the built-in Spanish list, which a bundled room does not use. */
   const requiredSelections = useMemo(() => {
-    const spanishStatements = statementsData.es || [];
-    const totalCorrect = spanishStatements.filter((statement) => statement.correct).length;
+    const totalCorrect = statements.filter((statement) => statement.correct).length;
     return totalCorrect > 0 ? totalCorrect : 2;
-  }, []);
+  }, [statements]);
 
   // Pre-test quiz translations
   const moderatorFormTitle = t("playerOnboarding.moderatorFormTitle");
@@ -189,7 +192,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
       .map((statement) => ({ id: statement.id, text: statement.text }));
 
     // Answer format: selected statement IDs, ascending, ';'-joined.
-    const answer = [...selectedStatements].sort((a, b) => a - b).join(";");
+    const answer = statementAnswer(selectedStatements);
 
     submitChallenge(1, answer, (success) => {
       if (!success) {
