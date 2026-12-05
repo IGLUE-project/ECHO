@@ -14,6 +14,7 @@ import i18n from "../i18n.jsx";
 import { makeServer } from "../server.jsx";
 import { ESCAPP_CLIENT_SETTINGS, ESCAPP_PUZZLES } from "../constants/escapp.js";
 import { dismissBootScreen } from "../boot.js";
+import { hasExternalContent, roomSetting } from "../content/external.js";
 
 const SUPPORTED_LOCALES = ["en", "es", "sr", "fi"];
 
@@ -50,7 +51,20 @@ const resolveLocale = (appSettings) => {
   } catch {
     /* ignore */
   }
-  return normalizeLocale(fromUrl) || normalizeLocale(appSettings?.locale) || "es";
+  /* The page's own settings, read directly as well as through the client:
+     the Escapp server injects window.ESCAPP_APP_SETTINGS into the page, and
+     reading it here means the language is known on the first render rather
+     than after the client has finished parsing. */
+  const fromPage = typeof window !== "undefined" ? window.ESCAPP_APP_SETTINGS : null;
+  /* A bundled room names its own default language, and it need not be Spanish
+     — so fall back to that rather than to a language the room may not carry.
+     Without a bundle this is the published room, whose default stays "es". */
+  const fromRoom = hasExternalContent() ? roomSetting("defaultLanguage", null) : null;
+  return normalizeLocale(fromUrl)
+    || normalizeLocale(appSettings?.locale)
+    || normalizeLocale(fromPage?.locale)
+    || normalizeLocale(fromRoom)
+    || "es";
 };
 
 export const EscappProvider = ({ children }) => {
