@@ -28,3 +28,6 @@ yarn-debug.log*
 yarn-error.log*
 tmp/*
 .env
+# the engine shell packaged for the authoring tool (see .github/workflows/engine-release.yml)
+engine/
+engine-*.zip

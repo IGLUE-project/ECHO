@@ -1,0 +1,75 @@
+# The engine the authoring tool puts inside an exported room.
+#
+# This repository is deployed by hand (`npm run deploy`), so there is no other
+# workflow to hang this on. The tool needs the Escapp build of the game to put
+# inside an exported room, and the only other published copy is the site, which
+# is built for its own path — so this publishes the relative one as a release
+# asset for `npm run sync-engine` to fetch.
+name: Engine release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  engine:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Only the shell: the HTML and the hashed bundle. The room's artwork and
+      # video live under assets/ too (300-odd MB of it) and an exported room
+      # loads those from the site its content bundle names (media.baseUrl).
+      #
+      # Deliberately built with no VITE_XAPI_* in the environment: Vite inlines
+      # those at build time and a release asset is public. An exported room
+      # reads its LRS from config.json at run time; the guard below refuses to
+      # publish a zip that carries one anyway.
+      - name: Package the engine
+        id: engine
+        run: |
+          rm -rf dist engine
+          npm run build
+          mkdir -p engine/assets
+          cp dist/index.html engine/
+          # The Escapp client, its stylesheets and the fonts they need travel
+          # with the shell; everything else under assets/ is room media.
+          for extra in favicon.svg favicon.ico 404.html _redirects escapp.js escapp.js.LICENSE css fonts webfonts images; do
+            [ -e "dist/$extra" ] && cp -R "dist/$extra" engine/
+          done
+          find dist/assets -maxdepth 1 -type f \( -name '*.js' -o -name '*.css' -o -name '*.map' \) \
+            -exec cp {} engine/assets/ \;
+          if grep -rilE "data/xAPI|Basic [A-Za-z0-9+/=]{16,}" engine >/dev/null; then
+            echo "::error::the engine shell carries something shaped like an LRS credential"
+            exit 1
+          fi
+          version=$(node -p "require('./package.json').version")
+          (cd engine && zip -qr "../engine-$version.zip" .)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          ls -lh engine-*.zip
+
+      - name: Publish it as a release asset
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: engine-v${{ steps.engine.outputs.version }}
+          name: Engine ${{ steps.engine.outputs.version }}
+          body: |
+            The Escapp build of the game, without the room's media. This is what the ENDGAME
+            authoring tool puts inside an exported room — see its
+            `npm run sync-engine`.
+          files: engine-*.zip
+          make_latest: true
