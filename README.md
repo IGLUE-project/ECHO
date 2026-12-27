@@ -340,6 +340,26 @@ IGLUE has been co-funded by the European Union under the Erasmus+ Programme (Pro
 
 <img src="https://github.com/user-attachments/assets/9760cf7f-a06b-4509-8281-4174c235fc43" width="300">
 
-## License
+## Licence
 
-Academic and research use.
+Two licences, because this repository is a program and a set of teaching
+materials in one:
+
+| | Covers | Licence |
+|---|---|---|
+| **Code** | `src/`, `scripts/`, the build config | [EUPL-1.2](LICENSE) — the European Union Public Licence |
+| **Content** | the room's text and translations, and the art and video under `public/` | [CC BY-NC-SA 4.0](LICENSE-CONTENT) |
+
+**EUPL-1.2** for the code: it is the EU's own licence, OSI-approved, published in
+all 24 official languages with every version equally authentic, and it carries a
+compatibility clause so EUPL code can be combined with GPL, AGPL, MPL, EPL and
+CC BY-SA work.
+
+**CC BY-NC-SA 4.0** for the content: reuse, translate and remix it for teaching,
+with attribution, non-commercially, sharing derivatives under the same terms.
+
+> ECHO for Escapp, by the ENDGAME project.
+> Code under EUPL-1.2, content under CC BY-NC-SA 4.0.
+
+All accounts, posts and events in the room are fictional. Third-party media
+keeps its own licence.
