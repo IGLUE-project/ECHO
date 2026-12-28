@@ -65,7 +65,7 @@
       },
       {
         "context": "I don't know exactly what I have to do",
-        "clue": "Before publishing your message, you must select exactly two correct statements. These ideas will form the basis of the “Community Notes,” a message that will help other users understand how to detect disinformation."
+        "clue": "Before publishing your message, you must select the correct statements — the form tells you how many. These ideas will form the basis of the “Community Notes,” a message that will help other users understand how to detect disinformation."
       },
       {
         "context": "I don't know how to identify the correct sentence(s)",
@@ -139,7 +139,7 @@
       },
       {
         "context": "No sé qué tengo que hacer exactamente",
-        "clue": "Antes de publicar tu mensaje, debes seleccionar exactamente dos afirmaciones correctas. Estas ideas formarán la base de las \"Notas de la comunidad\", un mensaje que ayudará a otros usuarios a entender cómo detectar la desinformación."
+        "clue": "Antes de publicar tu mensaje, debes seleccionar las afirmaciones correctas; el formulario te dice cuántas. Estas ideas formarán la base de las \"Notas de la comunidad\", un mensaje que ayudará a otros usuarios a entender cómo detectar la desinformación."
       },
       {
         "context": "No sé cómo identificar la(s) frase(s) correcta(s)",
@@ -213,7 +213,7 @@
       },
       {
         "context": "En tiedä tarkalleen mitä minun pitää tehdä",
-        "clue": "Ennen kuin julkaiset viestisi, sinun täytyy valita täsmälleen kaksi oikeaa väitettä. Nämä ajatukset muodostavat \"Yhteisön huomautusten\" perustan, viestin, joka auttaa muita käyttäjiä ymmärtämään, miten disinformaatio tunnistetaan."
+        "clue": "Ennen kuin julkaiset viestisi, sinun täytyy valita oikeat väitteet — lomake kertoo, kuinka monta. Nämä ajatukset muodostavat \"Yhteisön huomautusten\" perustan, viestin, joka auttaa muita käyttäjiä ymmärtämään, miten disinformaatio tunnistetaan."
       },
       {
         "context": "En tiedä miten tunnistaa oikeat väitteet",
@@ -287,7 +287,7 @@
       },
       {
         "context": "Ne znam tačno šta treba da uradim",
-        "clue": "Pre nego što objaviš svoju poruku, moraš da izabereš tačno dve ispravne tvrdnje. Ove ideje će činiti osnovu „Beleški zajednice“, poruke koja će pomoći drugim korisnicima da razumeju kako da prepoznaju dezinformacije."
+        "clue": "Pre nego što objaviš svoju poruku, moraš da izabereš tačne tvrdnje — formular ti kaže koliko. Ove ideje će činiti osnovu „Beleški zajednice“, poruke koja će pomoći drugim korisnicima da razumeju kako da prepoznaju dezinformacije."
       },
       {
         "context": "Ne znam kako da identifikujem tačne tvrdnje",
