@@ -15,8 +15,8 @@ import "./CommunityNote.css";
 
 // Challenge 4 (final): Community Note - select correct statements to conclude the game
 export const CommunityNote = ({ setIsCreateNewPostClicked, className = "modal-content" }) => {
-  const { t } = useTranslation(); // Multi-language support
-  const currentLang = t("langKey"); // Current language code
+  const { t, i18n } = useTranslation(); // Multi-language support
+  const currentLang = (i18n.resolvedLanguage || i18n.language || t("langKey") || "en").split("-")[0].toLowerCase(); // Current language code
   const { completeChallengeFinal } = useStats(); // Mark challenge 4 as complete
   const { createPost } = usePosts(); // Create the final conclusion post
   const { loggedInUserState } = useLoggedInUser(); // Get current user data
@@ -27,7 +27,8 @@ export const CommunityNote = ({ setIsCreateNewPostClicked, className = "modal-co
 
   // Get statements in current language and shuffle them
   const statements = useMemo(
-    () => ((externalFinal() ?? statementsData)[currentLang] || (externalFinal() ?? statementsData).en || []).sort(() => Math.random() - 0.5),
+    () => { const s = externalFinal() ?? statementsData;
+      return [...(s[currentLang] || s.en || Object.values(s)[0] || [])].sort(() => Math.random() - 0.5); },
     [currentLang]
   );
   // Count how many correct statements must be selected

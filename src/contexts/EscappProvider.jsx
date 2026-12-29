@@ -16,8 +16,6 @@ import { ESCAPP_CLIENT_SETTINGS, ESCAPP_PUZZLES } from "../constants/escapp.js";
 import { dismissBootScreen } from "../boot.js";
 import { hasExternalContent, roomSetting } from "../content/external.js";
 
-const SUPPORTED_LOCALES = ["en", "es", "sr", "fi"];
-
 // Guards so the Escapp client and the Mirage server are created only once even
 // under React 18 StrictMode double-mounting.
 let _escappSingleton = null;
@@ -33,10 +31,11 @@ export const useEscapp = () => {
   return ctx;
 };
 
-// Normalize an Escapp locale to a language ECHO ships translations/videos for.
+// Normalize an Escapp locale to a language this room has. Read when called: a
+// content bundle can change the list after this file is loaded.
 const normalizeLocale = (locale) => {
   const base = (locale || "").split("-")[0].toLowerCase();
-  return SUPPORTED_LOCALES.includes(base) ? base : null;
+  return (i18n.options.supportedLngs || []).includes(base) ? base : null;
 };
 
 // Resolve the app language, in priority order:

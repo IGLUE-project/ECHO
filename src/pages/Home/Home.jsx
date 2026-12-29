@@ -37,7 +37,8 @@ export const Home = () => {
     // Get current language (e.g., 'es', 'en')
     const lang = i18n.language?.slice(0, 2) || "en";
     // Get entries for current language from FeedData.json
-    const entries = (externalFeed() ?? feedDataRaw)[lang] || [];
+    const feedSource = externalFeed() ?? feedDataRaw;
+    const entries = feedSource[lang] || feedSource.en || Object.values(feedSource)[0] || [];
 
     // Helper: resolve image URL from Excel cell (can be string or hyperlink object)
     const resolveImageUrl = (imageURL) => {

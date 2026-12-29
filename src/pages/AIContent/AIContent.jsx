@@ -20,18 +20,18 @@ import { assetPath } from "../../utils/assetPath";
 export const AIContent = () => {
   // Sidebar blocked during video playback (until video completes)
   const [sidebarBlocked, setSidebarBlocked] = useState(false);
-  const { t } = useTranslation();
-  const currentLang = t("langKey");
+  const { t, i18n } = useTranslation();
+  const currentLang = (i18n.resolvedLanguage || i18n.language || t("langKey") || "en").split("-")[0].toLowerCase();
   const [hasLocalizedVideo, setHasLocalizedVideo] = useState(true);
-  const localizedVideoSrc = useMemo(
-    () => roomVideo('explainer', currentLang, assetPath(`/assets/video_IA_${currentLang}.mp4`)),
-    [currentLang],
-  );
+  const localizedVideoSrc = useMemo(() => {
+    const fallbackLang = ["es", "en", "fi", "sr"].includes(currentLang) ? currentLang : "en";
+    return roomVideo('explainer', currentLang, assetPath(`/assets/video_IA_${fallbackLang}.mp4`));
+  }, [currentLang]);
 
   // Random sentence (persisted by index in sessionStorage). Changes by language; clamps if index goes out of range
   const gameData = useMemo(() => {
     const source = externalChallenge2() ?? aiContent;
-    const allSentences = source[currentLang] || source.en;
+    const allSentences = source[currentLang] || source.en || Object.values(source)[0] || [];
 
     const storedIdx = sessionStorage.getItem("echo:puzzle2:sentenceIndex");
     let idx;

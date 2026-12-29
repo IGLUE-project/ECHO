@@ -49,7 +49,8 @@ export const PlayerOnboarding = ({ onComplete }) => {
 
   // Pre-test statements in selected language with fallback to English
   const statements = useMemo(
-    () => (externalFinal() ?? statementsData)[selectedLanguage] || (externalFinal() ?? statementsData).en || [],
+    () => { const s = externalFinal() ?? statementsData;
+      return s[selectedLanguage] || s.en || Object.values(s)[0] || []; },
     [selectedLanguage]
   );
 
@@ -73,7 +74,10 @@ export const PlayerOnboarding = ({ onComplete }) => {
   /**
    * Builds absolute path to intro video file
    */
-  const getVideoPath = (introNumber, language) => roomVideo(`intro${introNumber}`, language, assetPath(`/assets/intro${introNumber}_${language}.mp4`));
+  const getVideoPath = (introNumber, language) => {
+    const fallbackLang = ["es", "en", "fi", "sr"].includes(language) ? language : "en";
+    return roomVideo(`intro${introNumber}`, language, assetPath(`/assets/intro${introNumber}_${fallbackLang}.mp4`));
+  };
 
   /**
    * Asynchronously probes if a video file exists and is loadable.

@@ -49,7 +49,7 @@ export const Desktop = () => {
       fi: "fi-FI",
       sr: "sr-RS",
     };
-    return localeMap[i18n.language] || undefined;
+    return localeMap[i18n.language] || i18n.language || undefined;
   }, [i18n.language]);
   // Drawer closed position offset
   const closedTranslate = 90;
@@ -70,10 +70,15 @@ export const Desktop = () => {
   const [needsTapToPlay, setNeedsTapToPlay] = useState(true);
   // Track if outro video is paused during playback
   const [isPaused, setIsPaused] = useState(false);
+  const supportedLanguages = useMemo(
+    () => (i18n.options.supportedLngs || []).filter((l) => l && l !== "cimode"),
+    [i18n.options.supportedLngs]
+  );
   // Selected language for outro video (localized version)
   const [outroLanguage, setOutroLanguage] = useState(() => {
-    const baseLanguage = i18n.resolvedLanguage || i18n.language || "es";
-    return ["es", "en", "fi", "sr"].includes(baseLanguage) ? baseLanguage : "es";
+    const supported = (i18n.options.supportedLngs || []).filter((l) => l && l !== "cimode");
+    const baseLanguage = (i18n.resolvedLanguage || i18n.language || supported[0] || "es").split("-")[0].toLowerCase();
+    return supported.includes(baseLanguage) ? baseLanguage : (supported[0] || "es");
   });
   // Timeout for delayed outro video display
   const outroTimeoutRef = useRef(null);
@@ -83,16 +88,17 @@ export const Desktop = () => {
   const playTimeoutRef = useRef(null);
   // Handler: dismiss boss notification
   const handleBossNotifDismiss = useCallback(() => setBossNotifVisible(false), []);
-  // Normalize i18n language to supported outro video languages
+  // Normalize i18n language to supported languages
   const normalizedLanguage = useMemo(() => {
-    const baseLanguage = i18n.resolvedLanguage || i18n.language || "es";
-    return ["es", "en", "fi", "sr"].includes(baseLanguage) ? baseLanguage : "es";
-  }, [i18n.language, i18n.resolvedLanguage]);
+    const baseLanguage = (i18n.resolvedLanguage || i18n.language || supportedLanguages[0] || "es").split("-")[0].toLowerCase();
+    return supportedLanguages.includes(baseLanguage) ? baseLanguage : (supportedLanguages[0] || "es");
+  }, [i18n.language, i18n.resolvedLanguage, supportedLanguages]);
   // Determine outro video src based on Escapp outcome (success/fail) and language
   const outroVideoSrc = useMemo(() => {
     if (!finalOutcome) return null;
     const suffix = finalOutcome === "success" ? "success" : "fail";
-    return roomVideo(suffix === 'success' ? 'outroSuccess' : 'outroFail', outroLanguage, assetPath(`/assets/outro_${suffix}_${outroLanguage}.mp4`));
+    const fallbackLang = ["es", "en", "fi", "sr"].includes(outroLanguage) ? outroLanguage : "en";
+    return roomVideo(suffix === 'success' ? 'outroSuccess' : 'outroFail', outroLanguage, assetPath(`/assets/outro_${suffix}_${fallbackLang}.mp4`));
   }, [finalOutcome, outroLanguage]);
 
   // Handler: outro video finished - hand back to Escapp's own completion screen

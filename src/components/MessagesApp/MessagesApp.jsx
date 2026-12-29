@@ -41,7 +41,7 @@ export const MessagesApp = () => {
       fi: "fi-FI",
       sr: "sr-RS",
     };
-    return localeMap[i18n.language] || undefined;
+    return localeMap[i18n.language] || i18n.language || undefined;
   };
 
   /**

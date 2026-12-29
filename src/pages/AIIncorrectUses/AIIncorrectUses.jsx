@@ -91,8 +91,8 @@ const keepOnlySelectedCaseKeys = (record, selectedIds) => {
  * Tracks correct answers, wrong attempts, and submitted replies per case.
  */
 export const AIIncorrectUses = () => {
-    const { t } = useTranslation();
-    const currentLang = t("langKey");
+    const { t, i18n } = useTranslation();
+    const currentLang = (i18n.resolvedLanguage || i18n.language || t("langKey") || "en").split("-")[0].toLowerCase();
     const { userState } = useUser();
     const { challenge3Completed, completeChallenge3, setChallenge3Total, setChallenge3Progress } = useStats();
     const { addMessage } = useMessages();
@@ -113,7 +113,7 @@ export const AIIncorrectUses = () => {
     // 3 random cases (selected once per language, persisted by ID)
     const challengeCases = useMemo(() => {
         const source = externalChallenge3() ?? challengeData;
-        const allCases = source[currentLang] || source.en || [];
+        const allCases = source[currentLang] || source.en || Object.values(source)[0] || [];
         if (allCases.length <= 3) return allCases;
 
         const selectionKey = `ai-incorrect:caseSelection:${currentLang}`;

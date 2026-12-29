@@ -107,7 +107,7 @@ export const HintsApp = () => {
    * Falls back to English if current language not available
    */
   const hintsData = externalHints() ?? hintsDataRaw;
-  const langHints = hintsData[lang] ?? hintsData["en"] ?? {};
+  const langHints = hintsData[lang] ?? hintsData["en"] ?? Object.values(hintsData)[0] ?? {};
   /**
    * Get array of hints for the current puzzle
    * Empty array if puzzle has no hints
@@ -128,8 +128,9 @@ export const HintsApp = () => {
    * Construct the intro video source URL based on current language and video number
    * Returns null if no intro video is being shown
    */
+  const fallbackVideoLang = ["es", "en", "fi", "sr"].includes(lang) ? lang : "en";
   const introVideoSrc = showIntroVideo
-    ? assetPath(`/assets/intro${showIntroVideo}_${lang}.mp4`)
+    ? roomVideo(`intro${showIntroVideo}`, lang, assetPath(`/assets/intro${showIntroVideo}_${fallbackVideoLang}.mp4`))
     : null;
 
   /**
