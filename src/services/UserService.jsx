@@ -24,7 +24,7 @@ export const getAllUserService = async () => {
  * @returns {Promise} Promise with response containing requested user data
  */
 export const getUserService = async (id) => {
-  return await axios.get(`/api/users/${id}`);
+  return await axios.get(`/api/users/${encodeURIComponent(id)}`);
 };
 
 /**
@@ -52,7 +52,7 @@ export const editUserService = async (userData, token) => {
  */
 export const followUserService = async (userId, token) => {
   return await axios.post(
-    `/api/users/follow/${userId}`,
+    `/api/users/follow/${encodeURIComponent(userId)}`,
     {},
     {
       headers: { authorization: token },
@@ -70,7 +70,7 @@ export const followUserService = async (userId, token) => {
  */
 export const unfollowUserService = async (userId, token) => {
   return await axios.post(
-    `/api/users/unfollow/${userId}`,
+    `/api/users/unfollow/${encodeURIComponent(userId)}`,
     {},
     {
       headers: { authorization: token },

@@ -209,7 +209,7 @@ export const Admin = () => {
     // Navigate to user profile with game state marker
     const handleProfileClick = (username) => {
         sessionStorage.setItem('fromAdmin', 'true');
-        navigate(`/profile/${username}`);
+        navigate(`/profile/${encodeURIComponent(username)}`);
     };
 
     // The player can run the final check once every account has a classification, and
