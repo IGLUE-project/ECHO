@@ -60,8 +60,8 @@ export const Home = () => {
         firstName: item.firstName,
         lastName: item.lastName,
         _feedAvatarURL: item.imageUser || "",
-        // Parse date from Excel: validate and convert to ISO format
-        createdAt: (() => { const d = new Date(item.date); return item.date && !isNaN(d) ? d.toISOString() : new Date().toISOString(); })(),
+        // Keep the teacher's date text verbatim for display; parsed only when sorting
+        createdAt: item.date ?? "",
         // Likes structure with count and likedBy array
         likes: { likeCount: item.likes ?? "0", likedBy: [] },
         comments: [],
@@ -80,6 +80,21 @@ export const Home = () => {
   const feedPostsFiltered = feedPosts.filter(feedPost => !filteredPosts.some(p => p._id === feedPost._id));
   // Combine database posts and static feed posts (database posts first to prioritize real data)
   const allPostFromFollowers = [...filteredPosts, ...feedPostsFiltered];
+
+  // Parse a post date for sorting only; DD/MM/YYYY (with optional time) is read day-first
+  const parseSortDate = (raw) => {
+    if (raw instanceof Date) return isNaN(raw) ? 0 : raw.getTime();
+    const text = String(raw ?? "").trim();
+    if (!text) return 0;
+    const dmy = text.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:[.,\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+    if (dmy) {
+      const [, day, month, year, hour = "0", minute = "0", second = "0"] = dmy;
+      const d = new Date(Number(year), Number(month) - 1, Number(day), Number(hour), Number(minute), Number(second));
+      return isNaN(d) ? 0 : d.getTime();
+    }
+    const parsed = new Date(text);
+    return isNaN(parsed) ? 0 : parsed.getTime();
+  };
 
   // Helper: parse like count string (e.g., "1.5k" -> 1500, "2m" -> 2000000)
   const parseLikeCount = (val) => {
@@ -101,10 +116,10 @@ export const Home = () => {
     // Apply sort logic based on sortBy value
     if (sortBy === "Latest" || sortBy === t('home.sortBy.latest')) {
       // Newest posts first
-      rest.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+      rest.sort((a, b) => parseSortDate(b.createdAt) - parseSortDate(a.createdAt));
     } else if (sortBy === "Oldest" || sortBy === t('home.sortBy.oldest')) {
       // Oldest posts first
-      rest.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+      rest.sort((a, b) => parseSortDate(a.createdAt) - parseSortDate(b.createdAt));
     } else {
       // Trending: most liked first
       rest.sort((a, b) => parseLikeCount(b.likes.likeCount) - parseLikeCount(a.likes.likeCount));

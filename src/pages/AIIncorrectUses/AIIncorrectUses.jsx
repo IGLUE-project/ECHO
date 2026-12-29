@@ -24,13 +24,8 @@ const shuffleArray = (items) => {
     return shuffled;
 };
 
-// Format ISO date to (e.g., "Jan 15, 2026")
-const formatDate = (iso) => {
-  if (!iso) return iso;
-  const d = new Date(iso);
-  if (isNaN(d)) return iso;
-  return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-};
+// Show the case date text verbatim as written
+const formatDate = (dateText) => (dateText == null ? "" : String(dateText));
 
 // Normalize and parse AI correctness: 'yes'/'true'/'ok'/'1'/'sí'→true, 'no'/'false'/'0'→false, else null
 const parseAiOk = (value) => {

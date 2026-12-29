@@ -131,7 +131,7 @@ export const Post = ({ post, shouldFlash = false }) => {
             
             {/* Relative time since post creation (e.g., "2 hours ago") */}
             <span className="date">
-              {getTimeDifference(post?.createdAt, i18n.language)}
+              {post?._isFeedPost ? (post?.createdAt ?? "") : getTimeDifference(post?.createdAt, i18n.language)}
             </span>
             
             {/* Admin action menu button - only visible to admin users */}
@@ -252,17 +252,8 @@ export const Post = ({ post, shouldFlash = false }) => {
               {/* Like count with formatting (e.g., 1.2M, 3.5k, 125) */}
               <span>{(() => {
                 const raw = post?.likes?.likeCount ?? 0;
-                let num;
-                // Handle both numeric and string formats
-                if (typeof raw === "number") {
-                  num = raw;
-                } else {
-                  const s = String(raw).trim().toLowerCase();
-                  // Parse formatted strings like "4.8k" or "1.2M"
-                  if (s.endsWith("m")) num = parseFloat(s) * 1_000_000;
-                  else if (s.endsWith("k")) num = parseFloat(s) * 1_000;
-                  else num = parseFloat(s) || 0;
-                }
+                if (typeof raw === "string") return raw;
+                const num = typeof raw === "number" ? raw : 0;
                 // Format large numbers for display
                 if (num >= 1_000_000) return (num / 1_000_000).toFixed(num % 1_000_000 === 0 ? 0 : 1).replace(/\.0$/, "") + "M";
                 if (num >= 1_000) return (num / 1_000).toFixed(num % 1_000 === 0 ? 0 : 1).replace(/\.0$/, "") + "k";
