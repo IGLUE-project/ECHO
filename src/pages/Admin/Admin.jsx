@@ -14,6 +14,7 @@ import { Navbar } from "../../components/Navbar/Navbar";
 import { StatsPanel } from "../../components/StatsPanel/StatsPanel";
 import { RxInfoCircled } from "../../utils/icons.jsx";
 import { assetPath } from "../../utils/assetPath";
+import { splitAtFirstColon } from "../../utils/i18nHelpers.jsx";
 
 const CLASSIFICATION = {
     YES: 'yes',
@@ -371,11 +372,15 @@ export const Admin = () => {
                         </div>
                         <div className="hint-modal-content">
                             <ul>
-                                <li><strong>{t('admin.hintContent.emotions').split(':')[0]}:</strong> {t('admin.hintContent.emotions').split(':')[1]}</li>
-                                <li><strong>{t('admin.hintContent.targetAudience').split(':')[0]}:</strong> {t('admin.hintContent.targetAudience').split(':')[1]}</li>
-                                <li><strong>{t('admin.hintContent.temporalActivity').split(':')[0]}:</strong> {t('admin.hintContent.temporalActivity').split(':')[1]}</li>
-                                <li><strong>{t('admin.hintContent.abnormalRatio').split(':')[0]}:</strong> {t('admin.hintContent.abnormalRatio').split(':')[1]}</li>
-                                <li><strong>{t('admin.hintContent.recentAccount').split(':')[0]}:</strong> {t('admin.hintContent.recentAccount').split(':')[1]}</li>
+                                {['emotions', 'targetAudience', 'temporalActivity', 'abnormalRatio', 'recentAccount'].map((key) => {
+                                    const [label, description] = splitAtFirstColon(t(`admin.hintContent.${key}`));
+                                    return (
+                                        <li key={key}>
+                                            <strong>{description ? `${label}:` : label}</strong>
+                                            {description ? ` ${description}` : null}
+                                        </li>
+                                    );
+                                })}
                             </ul>
                         </div>
                     </div>

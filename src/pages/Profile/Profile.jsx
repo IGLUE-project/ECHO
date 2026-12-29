@@ -11,7 +11,7 @@ import { Navbar } from "../../components/Navbar/Navbar";
 import { useUser } from "../../contexts/UserProvider.jsx";
 import { StatsPanel } from "../../components/StatsPanel/StatsPanel";
 // Utilities: localization helper
-import { getLocalizedContent } from "../../utils/i18nHelpers.jsx";
+import { getLocalizedContent, splitAtFirstColon } from "../../utils/i18nHelpers.jsx";
 
 // Classification constants for bot/human detection
 const CLASSIFICATION = {
@@ -468,7 +468,11 @@ export const Profile = () => {
 
               {/* Quiz options: checkboxes for bot indicators */}
               <div className="classification-quiz-options">
-                {QUIZ_INDICATOR_KEYS.map((optionKey) => (
+                {QUIZ_INDICATOR_KEYS.map((optionKey) => {
+                  const [label, description] = splitAtFirstColon(
+                    t(`admin.hintContent.${optionKey}`),
+                  );
+                  return (
                   <label
                     key={optionKey}
                     className="classification-quiz-option"
@@ -484,7 +488,7 @@ export const Profile = () => {
                       <div style={{ display: "flex", flexDirection: "row", gap: "0.5rem" }}>
                         <strong>
                           {/* Indicator label (title only) */}
-                          {t(`admin.hintContent.${optionKey}`).split(":")[0]}
+                          {label}
 
                           {" "}  {" "}
                           <button
@@ -511,11 +515,12 @@ export const Profile = () => {
                           display: expandedHints[optionKey] ? "inline" : "none",
                         }}
                       >
-                        {t(`admin.hintContent.${optionKey}`).split(":")[1]}
+                        {description}
                       </span>
                     </div>
                   </label>
-                ))}
+                  );
+                })}
               </div>
 
               {quizError && (
