@@ -31,9 +31,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      # Only the shell: the HTML and the hashed bundle. The room's artwork and
-      # video live under assets/ too (300-odd MB of it) and an exported room
-      # loads those from the site its content bundle names (media.baseUrl).
+      # The shell plus the small built-in UI images the code references under
+      # assets/. The room's artwork in subfolders (feed/, posts/, users/) and
+      # the videos are left out; exported rooms provide their own media.
       #
       # Deliberately built with no VITE_XAPI_* in the environment: Vite inlines
       # those at build time and a release asset is public. An exported room
@@ -53,6 +53,19 @@ jobs:
           done
           find dist/assets -maxdepth 1 -type f \( -name '*.js' -o -name '*.css' -o -name '*.map' \) \
             -exec cp {} engine/assets/ \;
+          for img in \
+            messages-icon.png \
+            folder.png \
+            tips-icon.png \
+            echo-logo.png \
+            echo-logo-bg.png \
+            echo-logo-short.png \
+            echo-logo-short-neg.png \
+            verified_badge.png \
+            willsmith.png \
+            madridonfire.jpg; do
+            cp "dist/assets/$img" engine/assets/
+          done
           if grep -rilE "data/xAPI|Basic [A-Za-z0-9+/=]{16,}" engine >/dev/null; then
             echo "::error::the engine shell carries something shaped like an LRS credential"
             exit 1
