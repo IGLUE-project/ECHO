@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { roomVideo, roomSetting} from "../../content/external.js";
+import { roomVideo, roomSetting, roomAppName } from "../../content/external.js";
 import "./Desktop.css";
 import { MessagesApp } from "../../components/MessagesApp/MessagesApp";
 import { SocialMediaApp } from "../../components/SocialMediaApp/SocialMediaApp";
@@ -378,15 +378,15 @@ export const Desktop = () => {
           <button
             className={`app-launcher-card ${!missionBriefRead ? "is-locked" : ""}`}
             onClick={handleOpenSocial}
-            title={roomSetting("branding.appName", t("desktop.apps.social"))}
+            title={roomAppName(i18n.language, t("desktop.apps.social"))}
           >
             <img
               className="launcher-image launcher-image--echo"
               src={assetPath(roomSetting("branding.logoShort", "/assets/echo-logo-short.png"))}
-              alt={roomSetting("branding.appName", t("desktop.apps.social"))}
+              alt={roomAppName(i18n.language, t("desktop.apps.social"))}
             />
             <span className="launcher-label">
-              {roomSetting("branding.appName", t("desktop.apps.social"))}
+              {roomAppName(i18n.language, t("desktop.apps.social"))}
             </span>
           </button>
           {/* Files app launcher: document explorer */}

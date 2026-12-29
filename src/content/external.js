@@ -125,7 +125,7 @@ export const roomVariables = () => ({
     username: roomSetting('credentials.username', 'echo'),
     password: roomSetting('credentials.password', 'MintAI_mod'),
   },
-  appName: roomSetting('branding.appName', 'ECHO'),
+  appName: roomAppName(bundle?.base, 'ECHO'),
 });
 
 /** Resolve those placeholders in a piece of text. */
@@ -169,6 +169,14 @@ export const externalRoom = () => (bundle ? bundle.room : null);
 export function roomTitle(lang) {
   if (!bundle?.room?.title) return null;
   return pick(bundle.room.title, lang, bundle.base) || null;
+}
+
+/**
+ * The social network's name in the given language, or the fallback without one.
+ * The setting holds a name per language, so it cannot be shown as it is.
+ */
+export function roomAppName(lang, fallback) {
+  return pick(roomSetting('branding.appName', null), lang, bundle?.base) || fallback;
 }
 
 /** Each getter returns the bundle's data, or null to keep the built-in one. */

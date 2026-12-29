@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect, useRef, useCallback } from "react";
-import { roomSetting } from "../../content/external.js";
 import "./SocialMediaApp.css";
+import { roomSetting, roomAppName } from "../../content/external.js";
 import { useOS } from "../../contexts/OSProvider";
 import { NavRoutes } from "../../Routes/NavRoutes";
 import { FaTimes, FaMinus, FaEye, FaEyeSlash } from "react-icons/fa";
@@ -31,7 +31,7 @@ export const SocialMediaApp = ({ mode = "window" }) => {
   const { closeApp, minimizeApp } = useOS();
   
   // Translation hook for multilingual support
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   
   // Challenge progress tracking and bot count management
   const {
@@ -233,11 +233,11 @@ export const SocialMediaApp = ({ mode = "window" }) => {
                 <div className="social-login-brand">
                   <img
                     src={assetPath("/assets/echo-logo-bg.png")}
-                    alt={roomSetting("branding.appName", t("header.appName"))}
+                    alt={roomAppName(i18n.language, t("header.appName"))}
                     className="social-login-logo"
                   />
                   <span className="social-login-brand-name">
-                    {roomSetting("branding.appName", t("header.appName"))}
+                    {roomAppName(i18n.language, t("header.appName"))}
                   </span>
                 </div>
                 
