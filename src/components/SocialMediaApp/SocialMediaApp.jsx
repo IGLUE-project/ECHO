@@ -233,10 +233,12 @@ export const SocialMediaApp = ({ mode = "window" }) => {
                 <div className="social-login-brand">
                   <img
                     src={assetPath("/assets/echo-logo-bg.png")}
-                    alt="ECHO"
+                    alt={roomSetting("branding.appName", t("header.appName"))}
                     className="social-login-logo"
                   />
-                  <span className="social-login-brand-name">ECHO</span>
+                  <span className="social-login-brand-name">
+                    {roomSetting("branding.appName", t("header.appName"))}
+                  </span>
                 </div>
                 
                 {/* Login page title (translated) */}

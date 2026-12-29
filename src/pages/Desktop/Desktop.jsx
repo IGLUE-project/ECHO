@@ -378,15 +378,15 @@ export const Desktop = () => {
           <button
             className={`app-launcher-card ${!missionBriefRead ? "is-locked" : ""}`}
             onClick={handleOpenSocial}
-            title={t("desktop.apps.social")}
+            title={roomSetting("branding.appName", t("desktop.apps.social"))}
           >
             <img
               className="launcher-image launcher-image--echo"
               src={assetPath(roomSetting("branding.logoShort", "/assets/echo-logo-short.png"))}
-              alt={t("desktop.apps.social")}
+              alt={roomSetting("branding.appName", t("desktop.apps.social"))}
             />
             <span className="launcher-label">
-              {t("desktop.apps.social")}
+              {roomSetting("branding.appName", t("desktop.apps.social"))}
             </span>
           </button>
           {/* Files app launcher: document explorer */}

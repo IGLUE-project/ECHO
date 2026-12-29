@@ -165,6 +165,12 @@ export function bundlePath(relative) {
 
 export const externalRoom = () => (bundle ? bundle.room : null);
 
+/** The room title from the bundle in the given language, or null without one. */
+export function roomTitle(lang) {
+  if (!bundle?.room?.title) return null;
+  return pick(bundle.room.title, lang, bundle.base) || null;
+}
+
 /** Each getter returns the bundle's data, or null to keep the built-in one. */
 export const externalLocales = () => bundle?.locales ?? null;
 export const externalFeed = () => bundle?.feed ?? null;
