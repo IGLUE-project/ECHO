@@ -11,6 +11,7 @@ import { useStats } from "../../contexts/StatsProvider.jsx";
 import { useEscapp } from "../../contexts/EscappProvider.jsx";
 import aiContent from "./AIContent.json";
 import { assetPath } from "../../utils/assetPath";
+import { RoomVideo } from "../../components/RoomVideo/RoomVideo.jsx";
 
 /**
  * Challenge 2 (AI Content Generated) game page.
@@ -433,7 +434,7 @@ export const AIContent = () => {
                         onClick={handleVideoClick}
                         style={{ cursor: "pointer" }}
                       >
-                        <video
+                        <RoomVideo
                           ref={videoRef}
                           width="100%"
                           controls={false}

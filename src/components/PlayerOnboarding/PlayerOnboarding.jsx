@@ -11,6 +11,7 @@ import statementsData from "../../pages/CommunityNote/CommunityNoteStatements.js
 import { useEscapp } from "../../contexts/EscappProvider.jsx";
 // Utility for resolving asset paths (videos, images, etc.)
 import { assetPath } from "../../utils/assetPath";
+import { RoomVideo, isEmbedVideoUrl } from "../RoomVideo/RoomVideo.jsx";
 
 /**
  * PlayerOnboarding Component
@@ -83,6 +84,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
    * Asynchronously probes if a video file exists and is loadable.
    */
   const checkVideoExists = async (path) => {
+    if (isEmbedVideoUrl(path)) return true;
     const canUseDom = typeof window !== "undefined" && typeof document !== "undefined";
     if (!canUseDom) return false;
 
@@ -349,7 +351,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
           <span className="phone-rotate-text">{tx("playerOnboarding.rotatePhoneMessage", "Rotate your phone")}</span>
         </div>
         {/* Full-screen video player for intro sequence */}
-        <video
+        <RoomVideo
           ref={intro1VideoRef}
           className="onboarding-video-fullscreen"
           src={intro1Path}
@@ -410,7 +412,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
           <span className="phone-rotate-text">{tx("playerOnboarding.rotatePhoneMessage", "Rotate your phone")}</span>
         </div>
         {/* Full-screen video player for second intro sequence */}
-        <video
+        <RoomVideo
           ref={intro2VideoRef}
           className="onboarding-video-fullscreen"
           src={intro2Path}

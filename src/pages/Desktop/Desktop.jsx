@@ -12,6 +12,7 @@ import { useMessages } from "../../contexts/MessagesProvider";
 import { useEscapp } from "../../contexts/EscappProvider";
 import { useTranslation } from "react-i18next";
 import { assetPath } from "../../utils/assetPath";
+import { RoomVideo } from "../../components/RoomVideo/RoomVideo.jsx";
 
 const SUCCESS_OUTRO_DELAY_MS = 6000;
 const FAIL_OUTRO_DELAY_MS = 6000;
@@ -446,7 +447,7 @@ export const Desktop = () => {
             </div>
             <span className="phone-rotate-text">{t("desktop.rotatePhoneMessage", "Rotate your phone")}</span>
           </div>
-          <video
+          <RoomVideo
             ref={outroVideoRef}
             className="outro-video-player"
             src={outroVideoSrc}
