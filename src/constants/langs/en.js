@@ -367,7 +367,7 @@ export const en = {
     "submitButton": "Start game",
     "pretestCounter": "selected",
     "moderatorFormTitle": "Moderator Form",
-    "moderatorFormDescription": "Demonstrate your knowledge about misinformation on social media. Check the five statements that you think are true.",
+    "moderatorFormDescription": "Demonstrate your knowledge about misinformation on social media. Check the {{count}} statements that you think are true.",
     "moderatorFormSubmit": "Send"
   },
   "survey": {

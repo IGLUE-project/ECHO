@@ -367,7 +367,7 @@ export const es = {
     "submitButton": "Comenzar juego",
     "pretestCounter": "seleccionadas",
     "moderatorFormTitle": "Formulario Moderador",
-    "moderatorFormDescription": "Demuestra tus conocimientos sobre desinformacion en redes sociales. Marca las cinco frases que creas que son verdaderas\n",
+    "moderatorFormDescription": "Demuestra tus conocimientos sobre desinformacion en redes sociales. Marca las {{count}} frases que creas que son verdaderas\n",
     "moderatorFormSubmit": "Enviar"
   },
   "survey": {

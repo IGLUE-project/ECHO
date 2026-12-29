@@ -370,7 +370,7 @@ export const fi = {
     "submitButton": "Aloita peli",
     "pretestCounter": "valittu",
     "moderatorFormTitle": "Moderaattorilomake",
-    "moderatorFormDescription": "Osoita tietosi sosiaalisen median disinformaatiosta. Valitse viisi väitettä joiden arvelet olevan totta.",
+    "moderatorFormDescription": "Osoita tietosi sosiaalisen median disinformaatiosta. Valitse {{count}} väitettä joiden arvelet olevan totta.",
     "moderatorFormSubmit": "Lähetä"
   },
   "survey": {
