@@ -185,7 +185,10 @@ export const AIContent = () => {
         setNeedsTapToPlay(false);
       }
     }
-  }, [step, videoEnded]);
+    // Only when the step opens: replaying the video also changes videoEnded, and
+    // loading it again then would stop the replay.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
 
   // Manage body class for video fullscreen to handle stacking context / z-index on mobile
   useEffect(() => {
@@ -489,11 +492,13 @@ export const AIContent = () => {
                             <button
                               className="ai-video-replay-btn"
                               type="button"
-                              onClick={(e) => {
-                                const video = e.currentTarget.closest(".ai-video-container").querySelector("video");
+                              onClick={() => {
+                                const video = videoRef.current;
                                 if (video) {
+                                  setNeedsTapToPlay(false);
+                                  setIsPaused(false);
                                   video.currentTime = 0;
-                                  video.play();
+                                  video.play().catch(() => { });
                                 }
                               }}
                             >
