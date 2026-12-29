@@ -63,7 +63,7 @@ export const fi = {
     "messages": {
       "missionBrief": {
         "subject": "🛡️ Epäilyttäviä käyttäjiä havaittu ECHOssa",
-        "content": "Moderaattori,\n\nECHO-verkko on havainnut useita epäilyttäviä käyttäjiä, jotka voivat olla disinformaatiota levittäviä botteja.\n\n Käytä tunnuksia: Käyttäjänimi: echo. Salasana: MintAI_mod"
+        "content": "Moderaattori,\n\nECHO-verkko on havainnut useita epäilyttäviä käyttäjiä, jotka voivat olla disinformaatiota levittäviä botteja.\n\n Käytä tunnuksia: Käyttäjänimi: {{credentials.username}}. Salasana: MintAI_mod"
       },
       "challenge1": {
         "subject": "👥 Epäilyttävät tilit tunnistettu",

@@ -260,7 +260,7 @@ export const SocialMediaApp = ({ mode = "window" }) => {
                   type="text"
                   value={username}
                   onChange={(event) => setUsername(event.target.value)}
-                  placeholder="echo"
+                  placeholder={roomSetting("credentials.username", "echo")}
                   autoComplete="off"
                 />
                 

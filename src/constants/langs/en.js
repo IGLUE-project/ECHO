@@ -63,7 +63,7 @@ export const en = {
     "messages": {
       "missionBrief": {
         "subject": "🛡️ Suspicious users detected on ECHO",
-        "content": "Moderator,\n\nThe ECHO network has detected several suspicious users who may be bots and other accounts spreading misinformation.\n\n Use the credentials: Username: echo. Password: MintAI_mod"
+        "content": "Moderator,\n\nThe ECHO network has detected several suspicious users who may be bots and other accounts spreading misinformation.\n\n Use the credentials: Username: {{credentials.username}}. Password: MintAI_mod"
       },
       "challenge1": {
         "subject": "👥 Suspicious accounts identified",
