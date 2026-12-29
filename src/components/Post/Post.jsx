@@ -101,7 +101,7 @@ export const Post = ({ post, shouldFlash = false }) => {
         {/* User avatar with special styling for ECHO Oficial account */}
         <img
           className={getLocalizedContent(post?.firstName, i18n.language) === "ECHO Oficial" ? "echo-logo-mini" : ""}
-          src={assetPath(userDetails?.avatarURL || post?.avatarURL || post?._feedAvatarURL || "")}
+          src={assetPath(post?.avatarURL || post?._feedAvatarURL || userDetails?.avatarURL || "")}
           alt={userDetails?.firstName || getLocalizedContent(post?.firstName, i18n.language)}
         />{" "}
       </div>
