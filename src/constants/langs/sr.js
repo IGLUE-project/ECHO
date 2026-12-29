@@ -334,7 +334,9 @@ export const sr = {
       "3": "Izazov 3: Nepravilna upotreba veštačke inteligencije",
       "4": "Izazov 4: Beleška zajednice"
     },
-    "back": "Nazad"
+    "back": "Nazad",
+    "rewatchIntro": "Ponovo pogledajte uvodni video",
+    "noHints": "Nema saveta za ovaj izazov."
   },
   "filesApp": {
     "title": "Istraživač datoteka",

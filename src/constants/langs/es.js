@@ -335,7 +335,8 @@ export const es = {
       "4": "Reto 4: Community Note"
     },
     "back": "Volver",
-    "rewatchIntro": "Volver a ver vídeo de intro"
+    "rewatchIntro": "Volver a ver vídeo de intro",
+    "noHints": "No hay pistas para este reto."
   },
   "filesApp": {
     "title": "Explorador de archivos",

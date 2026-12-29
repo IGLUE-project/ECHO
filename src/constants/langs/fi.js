@@ -338,7 +338,8 @@ export const fi = {
       "4": "Haaste 4: Yhteisömuistiinpano"
     },
     "back": "Takaisin",
-    "rewatchIntro": "Katso esittelyvideo uudelleen"
+    "rewatchIntro": "Katso esittelyvideo uudelleen",
+    "noHints": "Tähän haasteeseen ei ole vihjeitä."
   },
   "filesApp": {
     "title": "Tiedostonhallinta",

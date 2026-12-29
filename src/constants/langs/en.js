@@ -335,7 +335,8 @@ export const en = {
       "4": "Challenge 4: Community Note"
     },
     "back": "Back",
-    "rewatchIntro": "Rewatch intro video"
+    "rewatchIntro": "Rewatch intro video",
+    "noHints": "There are no hints for this challenge."
   },
   "filesApp": {
     "title": "File Explorer",
