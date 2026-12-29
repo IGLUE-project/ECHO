@@ -267,19 +267,18 @@ export const Profile = () => {
       return indicator === true;
     });
 
+    // Validate: no incorrect indicators selected (true non-mandatory signs are still accepted)
+    const incorrectSelected = selectedQuizOptions.filter(
+      (option) => !correctIndicators.includes(option)
+    );
+    if (incorrectSelected.length > 0) {
+      setQuizError(t('profile.quizAnswerWrong'));
+      return;
+    }
+
     // Validate: all mandatory indicators selected
     if (missingMandatory.length > 0) {
-      // Check if user selected incorrect options
-      const incorrectSelected = selectedQuizOptions.filter(option => !correctIndicators.includes(option));
-      const correctSelected = selectedQuizOptions.filter(option => correctIndicators.includes(option));
-
-      // If incorrect selected or nothing correct selected = full error
-      if (incorrectSelected.length > 0 || correctSelected.length === 0) {
-        setQuizError(t('profile.quizAnswerWrong'));
-      } else {
-        // User selected only correct options but missing mandatory = partial error
-        setQuizError(t('profile.quizAnswerPartial'));
-      }
+      setQuizError(t('profile.quizAnswerPartial'));
       return;
     }
 
