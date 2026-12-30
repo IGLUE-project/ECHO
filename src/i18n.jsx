@@ -5,7 +5,7 @@ import { en } from './constants/langs/en.js';
 import { es } from './constants/langs/es.js';
 import { sr } from './constants/langs/sr.js';
 import { fi } from './constants/langs/fi.js';
-import { externalLocales, roomVariables } from './content/external.js';
+import { externalLocales, externalRoom, roomVariables } from './content/external.js';
 
 // init i18next
 // detect user language
@@ -63,6 +63,11 @@ export function applyExternalLocales() {
     i18n.addResourceBundle(lang, 'translation', tree, true, true);
   }
   i18n.options.supportedLngs = Object.keys(locales);
+  // i18next keeps its own copy of this list from init and rejects any language
+  // missing from it, so an added language would be shown in the fallback one.
+  i18n.services.languageUtils.supportedLngs = i18n.options.supportedLngs;
+  // Spanish may not be one of the room's languages.
+  i18n.options.fallbackLng = [externalRoom().defaultLanguage ?? externalRoom().languages[0]];
 }
 
 export default i18n;

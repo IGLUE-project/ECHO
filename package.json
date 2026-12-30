@@ -36,9 +36,10 @@
     "build:gh-pages": "cross-env VITE_BASE_PATH=/ECHO/ vite build",
     "preview": "vite preview",
     "package": "node tasks/package.mjs",
+    "check:content": "node scripts/content-check.mjs",
     "deploy": "npm run build:gh-pages && gh-pages -d dist",
     "test": "...",
-    "update-i18n": "node scripts/download_from_excel.mjs",
+    "update-i18n": "node scripts/download_from_excel.mjs && node scripts/content-check.mjs",
     "update-i18n-inverse": "node scripts/js_to_csv.mjs"
   },
   "eslintConfig": {

@@ -139,7 +139,7 @@ export const CreatePostForm = ({ setIsCreateNewPostClicked, className }) => {
       >
         {/* User avatar section - clickable to navigate to user profile */}
         <div
-          onClick={() => navigate(`/profile/${loggedInUserState?.username}`)}
+          onClick={() => navigate(`/profile/${encodeURIComponent(loggedInUserState?.username)}`)}
           className="img-container "
         >
           <img

@@ -7,7 +7,7 @@ const LOCALE_MAP = {
 };
 
 const resolveLocale = (lang = "en") =>
-  LOCALE_MAP[lang?.slice(0, 2)] ?? LOCALE_MAP.en;
+  LOCALE_MAP[lang?.slice(0, 2)] ?? (lang || LOCALE_MAP.en);
 
 export const createdOnDate = (user, lang = "en") => {
   if (!user?.createdAt) return "Unknown";

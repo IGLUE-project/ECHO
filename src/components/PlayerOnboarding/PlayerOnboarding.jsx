@@ -11,6 +11,7 @@ import statementsData from "../../pages/CommunityNote/CommunityNoteStatements.js
 import { useEscapp } from "../../contexts/EscappProvider.jsx";
 // Utility for resolving asset paths (videos, images, etc.)
 import { assetPath } from "../../utils/assetPath";
+import { RoomVideo, isEmbedVideoUrl } from "../RoomVideo/RoomVideo.jsx";
 
 /**
  * PlayerOnboarding Component
@@ -49,7 +50,8 @@ export const PlayerOnboarding = ({ onComplete }) => {
 
   // Pre-test statements in selected language with fallback to English
   const statements = useMemo(
-    () => (externalFinal() ?? statementsData)[selectedLanguage] || (externalFinal() ?? statementsData).en || [],
+    () => { const s = externalFinal() ?? statementsData;
+      return s[selectedLanguage] || s.en || Object.values(s)[0] || []; },
     [selectedLanguage]
   );
 
@@ -73,12 +75,16 @@ export const PlayerOnboarding = ({ onComplete }) => {
   /**
    * Builds absolute path to intro video file
    */
-  const getVideoPath = (introNumber, language) => roomVideo(`intro${introNumber}`, language, assetPath(`/assets/intro${introNumber}_${language}.mp4`));
+  const getVideoPath = (introNumber, language) => {
+    const fallbackLang = ["es", "en", "fi", "sr"].includes(language) ? language : "en";
+    return roomVideo(`intro${introNumber}`, language, assetPath(`/assets/intro${introNumber}_${fallbackLang}.mp4`));
+  };
 
   /**
    * Asynchronously probes if a video file exists and is loadable.
    */
   const checkVideoExists = async (path) => {
+    if (isEmbedVideoUrl(path)) return true;
     const canUseDom = typeof window !== "undefined" && typeof document !== "undefined";
     if (!canUseDom) return false;
 
@@ -345,7 +351,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
           <span className="phone-rotate-text">{tx("playerOnboarding.rotatePhoneMessage", "Rotate your phone")}</span>
         </div>
         {/* Full-screen video player for intro sequence */}
-        <video
+        <RoomVideo
           ref={intro1VideoRef}
           className="onboarding-video-fullscreen"
           src={intro1Path}
@@ -406,7 +412,7 @@ export const PlayerOnboarding = ({ onComplete }) => {
           <span className="phone-rotate-text">{tx("playerOnboarding.rotatePhoneMessage", "Rotate your phone")}</span>
         </div>
         {/* Full-screen video player for second intro sequence */}
-        <video
+        <RoomVideo
           ref={intro2VideoRef}
           className="onboarding-video-fullscreen"
           src={intro2Path}

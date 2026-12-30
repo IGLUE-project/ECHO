@@ -8,6 +8,7 @@ import { useMessages } from "../../contexts/MessagesProvider";
 import { FaTimes, FaMinus, FaComments } from "react-icons/fa";
 // Import translation hook for multi-language support
 import { useTranslation } from "react-i18next";
+import { roomAppName } from "../../content/external.js";
 
 /**
  * MessagesApp Component - Messages Application
@@ -41,7 +42,7 @@ export const MessagesApp = () => {
       fi: "fi-FI",
       sr: "sr-RS",
     };
-    return localeMap[i18n.language] || undefined;
+    return localeMap[i18n.language] || i18n.language || undefined;
   };
 
   /**
@@ -159,7 +160,7 @@ export const MessagesApp = () => {
           {/* Security team name and company/system info */}
           <div className="messages-chat-header-text">
             <h2>{t("messagesApp.author.name")}</h2>
-            <span>ECHO</span>
+            <span>{roomAppName(i18n.language, "ECHO")}</span>
           </div>
         </div>
 

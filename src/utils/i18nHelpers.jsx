@@ -79,3 +79,14 @@ export const getLocalizedContent = (content, currentLang = 'en') => {
 export const isMultilingual = (content) => {
   return content && typeof content === 'object' && !Array.isArray(content);
 };
+
+/**
+ * Split a "Label: description" string at the first colon only.
+ * Returns [text, ""] when no colon is present so callers never render "undefined".
+ */
+export const splitAtFirstColon = (text) => {
+  const str = typeof text === 'string' ? text : '';
+  const idx = str.indexOf(':');
+  if (idx === -1) return [str, ''];
+  return [str.slice(0, idx), str.slice(idx + 1).trimStart()];
+};

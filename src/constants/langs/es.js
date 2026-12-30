@@ -63,7 +63,7 @@ export const es = {
     "messages": {
       "missionBrief": {
         "subject": "🛡️ Usuarios sospechosos detectados en ECHO",
-        "content": "Moderador,\n\nLa red ECHO ha detectado varios usuarios sospechosos que podrían ser bots u otras cuentas generando desinformación.\n\n Usa las credenciales: Usuario: echo. Contraseña: MintAI_mod"
+        "content": "Moderador,\n\nLa red ECHO ha detectado varios usuarios sospechosos que podrían ser bots u otras cuentas generando desinformación.\n\n Usa las credenciales: Usuario: {{credentials.username}}. Contraseña: {{credentials.password}}"
       },
       "challenge1": {
         "subject": "👥 Cuentas sospechosas identificadas",
@@ -335,7 +335,8 @@ export const es = {
       "4": "Reto 4: Community Note"
     },
     "back": "Volver",
-    "rewatchIntro": "Volver a ver vídeo de intro"
+    "rewatchIntro": "Volver a ver vídeo de intro",
+    "noHints": "No hay pistas para este reto."
   },
   "filesApp": {
     "title": "Explorador de archivos",
@@ -367,7 +368,7 @@ export const es = {
     "submitButton": "Comenzar juego",
     "pretestCounter": "seleccionadas",
     "moderatorFormTitle": "Formulario Moderador",
-    "moderatorFormDescription": "Demuestra tus conocimientos sobre desinformacion en redes sociales. Marca las cinco frases que creas que son verdaderas\n",
+    "moderatorFormDescription": "Demuestra tus conocimientos sobre desinformacion en redes sociales. Marca las {{count}} frases que creas que son verdaderas\n",
     "moderatorFormSubmit": "Enviar"
   },
   "survey": {

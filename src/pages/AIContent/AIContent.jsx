@@ -11,6 +11,7 @@ import { useStats } from "../../contexts/StatsProvider.jsx";
 import { useEscapp } from "../../contexts/EscappProvider.jsx";
 import aiContent from "./AIContent.json";
 import { assetPath } from "../../utils/assetPath";
+import { RoomVideo } from "../../components/RoomVideo/RoomVideo.jsx";
 
 /**
  * Challenge 2 (AI Content Generated) game page.
@@ -20,18 +21,18 @@ import { assetPath } from "../../utils/assetPath";
 export const AIContent = () => {
   // Sidebar blocked during video playback (until video completes)
   const [sidebarBlocked, setSidebarBlocked] = useState(false);
-  const { t } = useTranslation();
-  const currentLang = t("langKey");
+  const { t, i18n } = useTranslation();
+  const currentLang = (i18n.resolvedLanguage || i18n.language || t("langKey") || "en").split("-")[0].toLowerCase();
   const [hasLocalizedVideo, setHasLocalizedVideo] = useState(true);
-  const localizedVideoSrc = useMemo(
-    () => roomVideo('explainer', currentLang, assetPath(`/assets/video_IA_${currentLang}.mp4`)),
-    [currentLang],
-  );
+  const localizedVideoSrc = useMemo(() => {
+    const fallbackLang = ["es", "en", "fi", "sr"].includes(currentLang) ? currentLang : "en";
+    return roomVideo('explainer', currentLang, assetPath(`/assets/video_IA_${fallbackLang}.mp4`));
+  }, [currentLang]);
 
   // Random sentence (persisted by index in sessionStorage). Changes by language; clamps if index goes out of range
   const gameData = useMemo(() => {
     const source = externalChallenge2() ?? aiContent;
-    const allSentences = source[currentLang] || source.en;
+    const allSentences = source[currentLang] || source.en || Object.values(source)[0] || [];
 
     const storedIdx = sessionStorage.getItem("echo:puzzle2:sentenceIndex");
     let idx;
@@ -184,7 +185,10 @@ export const AIContent = () => {
         setNeedsTapToPlay(false);
       }
     }
-  }, [step, videoEnded]);
+    // Only when the step opens: replaying the video also changes videoEnded, and
+    // loading it again then would stop the replay.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [step]);
 
   // Manage body class for video fullscreen to handle stacking context / z-index on mobile
   useEffect(() => {
@@ -433,7 +437,7 @@ export const AIContent = () => {
                         onClick={handleVideoClick}
                         style={{ cursor: "pointer" }}
                       >
-                        <video
+                        <RoomVideo
                           ref={videoRef}
                           width="100%"
                           controls={false}
@@ -488,11 +492,13 @@ export const AIContent = () => {
                             <button
                               className="ai-video-replay-btn"
                               type="button"
-                              onClick={(e) => {
-                                const video = e.currentTarget.closest(".ai-video-container").querySelector("video");
+                              onClick={() => {
+                                const video = videoRef.current;
                                 if (video) {
+                                  setNeedsTapToPlay(false);
+                                  setIsPaused(false);
                                   video.currentTime = 0;
-                                  video.play();
+                                  video.play().catch(() => { });
                                 }
                               }}
                             >

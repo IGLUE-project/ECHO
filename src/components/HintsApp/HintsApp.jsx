@@ -13,6 +13,7 @@ import { FaTimes, FaMinus, FaLightbulb, FaChevronLeft, FaPlay } from "react-icon
 import hintsDataRaw from "./HintsData.json";
 // Import utility function to resolve asset paths
 import { assetPath } from "../../utils/assetPath";
+import { RoomVideo } from "../RoomVideo/RoomVideo.jsx";
 
 /**
  * HintsApp Component - Escape Room Hints Application
@@ -107,7 +108,7 @@ export const HintsApp = () => {
    * Falls back to English if current language not available
    */
   const hintsData = externalHints() ?? hintsDataRaw;
-  const langHints = hintsData[lang] ?? hintsData["en"] ?? {};
+  const langHints = hintsData[lang] ?? hintsData["en"] ?? Object.values(hintsData)[0] ?? {};
   /**
    * Get array of hints for the current puzzle
    * Empty array if puzzle has no hints
@@ -128,8 +129,9 @@ export const HintsApp = () => {
    * Construct the intro video source URL based on current language and video number
    * Returns null if no intro video is being shown
    */
+  const fallbackVideoLang = ["es", "en", "fi", "sr"].includes(lang) ? lang : "en";
   const introVideoSrc = showIntroVideo
-    ? assetPath(`/assets/intro${showIntroVideo}_${lang}.mp4`)
+    ? roomVideo(`intro${showIntroVideo}`, lang, assetPath(`/assets/intro${showIntroVideo}_${fallbackVideoLang}.mp4`))
     : null;
 
   /**
@@ -149,7 +151,7 @@ export const HintsApp = () => {
           Plays automatically and supports inline playback on mobile
           Transitions between intro1 and intro2, then returns to app
         */}
-        <video
+        <RoomVideo
           ref={hintsVideoRef}
           className="hints-intro-video"
           src={introVideoSrc}
@@ -271,7 +273,7 @@ export const HintsApp = () => {
                       }}
                     >
                       <FaLightbulb className="hints-context-icon" />
-                      <span>{hint.context}</span>
+                      <span>{withRoomVariables(hint.context)}</span>
                     </button>
                   </li>
                 ))}

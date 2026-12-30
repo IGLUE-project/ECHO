@@ -24,13 +24,8 @@ const shuffleArray = (items) => {
     return shuffled;
 };
 
-// Format ISO date to (e.g., "Jan 15, 2026")
-const formatDate = (iso) => {
-  if (!iso) return iso;
-  const d = new Date(iso);
-  if (isNaN(d)) return iso;
-  return d.toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' });
-};
+// Show the case date text verbatim as written
+const formatDate = (dateText) => (dateText == null ? "" : String(dateText));
 
 // Normalize and parse AI correctness: 'yes'/'true'/'ok'/'1'/'sí'→true, 'no'/'false'/'0'→false, else null
 const parseAiOk = (value) => {
@@ -91,8 +86,8 @@ const keepOnlySelectedCaseKeys = (record, selectedIds) => {
  * Tracks correct answers, wrong attempts, and submitted replies per case.
  */
 export const AIIncorrectUses = () => {
-    const { t } = useTranslation();
-    const currentLang = t("langKey");
+    const { t, i18n } = useTranslation();
+    const currentLang = (i18n.resolvedLanguage || i18n.language || t("langKey") || "en").split("-")[0].toLowerCase();
     const { userState } = useUser();
     const { challenge3Completed, completeChallenge3, setChallenge3Total, setChallenge3Progress } = useStats();
     const { addMessage } = useMessages();
@@ -113,7 +108,7 @@ export const AIIncorrectUses = () => {
     // 3 random cases (selected once per language, persisted by ID)
     const challengeCases = useMemo(() => {
         const source = externalChallenge3() ?? challengeData;
-        const allCases = source[currentLang] || source.en || [];
+        const allCases = source[currentLang] || source.en || Object.values(source)[0] || [];
         if (allCases.length <= 3) return allCases;
 
         const selectionKey = `ai-incorrect:caseSelection:${currentLang}`;

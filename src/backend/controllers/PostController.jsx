@@ -3,17 +3,15 @@ import { formatDate, requiresAuth } from "../utils/authUtils.jsx";
 import { v4 as uuid } from "uuid";
 
 /**
- * Parse a likeCount value that may be a number or a compact string ("751.4k", "2M")
+ * Parse a likeCount value when it is a plain number (number or digit-only string).
+ * Returns null for formatted labels like "500+" or "3k" so they remain unchanged.
  */
 function parseLikeCount(val) {
-  if (typeof val === "number") return val;
-  if (typeof val === "string") {
-    const lower = val.trim().toLowerCase();
-    if (lower.endsWith("m")) return Math.round(parseFloat(lower) * 1_000_000);
-    if (lower.endsWith("k")) return Math.round(parseFloat(lower) * 1_000);
-    return parseInt(lower) || 0;
+  if (typeof val === "number" && Number.isFinite(val)) return val;
+  if (typeof val === "string" && /^\d+$/.test(val.trim())) {
+    return parseInt(val.trim(), 10);
   }
-  return 0;
+  return null;
 }
 
 /**
@@ -233,7 +231,10 @@ export const likePostHandler = function (schema, request) {
         { errors: ["Cannot like a post that is already liked. "] }
       );
     }
-    post.likes.likeCount = parseLikeCount(post.likes.likeCount) + 1;
+    const currentCount = parseLikeCount(post.likes.likeCount);
+    if (currentCount !== null) {
+      post.likes.likeCount = currentCount + 1;
+    }
     post.likes.likedBy = [...likedBy, user];
     this.db.posts.update({ _id: postId }, { ...post, updatedAt: formatDate() });
     return new Response(201, {}, { posts: this.db.posts });
@@ -328,14 +329,16 @@ export const dislikePostHandler = function (schema, request) {
       );
     }
     const currentCount = parseLikeCount(post.likes.likeCount);
-    if (currentCount === 0) {
-      return new Response(
-        400,
-        {},
-        { errors: ["Cannot decrement like less than 0."] }
-      );
+    if (currentCount !== null) {
+      if (currentCount === 0) {
+        return new Response(
+          400,
+          {},
+          { errors: ["Cannot decrement like less than 0."] }
+        );
+      }
+      post.likes.likeCount = currentCount - 1;
     }
-    post.likes.likeCount = currentCount - 1;
     post.likes.likedBy = likedBy.filter((currUser) => currUser._id !== user._id);
     this.db.posts.update({ _id: postId }, { ...post, updatedAt: formatDate() });
     return new Response(201, {}, { posts: this.db.posts });

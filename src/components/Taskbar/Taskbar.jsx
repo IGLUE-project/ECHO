@@ -4,6 +4,7 @@ import { useOS } from "../../contexts/OSProvider";
 import { useMessages } from "../../contexts/MessagesProvider";
 import { FaComments, FaUsers, FaLightbulb, FaFolder } from "react-icons/fa";
 import { useTranslation } from "react-i18next";
+import { roomAppName } from "../../content/external.js";
 
 /**
  * Taskbar Component
@@ -35,7 +36,7 @@ export const Taskbar = () => {
   const { unreadCount } = useMessages();
   
   // Get translation function for multilingual support
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
 
   /**
    * Define taskbar apps configuration
@@ -57,7 +58,7 @@ export const Taskbar = () => {
     },
     {
       id: "social",
-      name: t("desktop.apps.social"),
+      name: roomAppName(i18n.language, t("desktop.apps.social")),
       icon: <FaUsers />,
     },
     {
