@@ -7,7 +7,7 @@
       },
       {
         "context": "I don't remember the credentials to log in to the social network",
-        "clue": "To investigate what is happening, you must log into the platform as a moderator. Use the credentials: Username: {{credentials.username}}. Password: MintAI_mod"
+        "clue": "To investigate what is happening, you must log into the platform as a moderator. Use the credentials: Username: {{credentials.username}}. Password: {{credentials.password}}"
       },
       {
         "context": "I can't find the challenge in the social network",
@@ -81,7 +81,7 @@
       },
       {
         "context": "No recuerdo las credenciales para iniciar sesión en la red social",
-        "clue": "Para investigar lo que está ocurriendo debes entrar en la plataforma como moderador. Usa las credenciales: Usuario: {{credentials.username}}. Contraseña: MintAI_mod"
+        "clue": "Para investigar lo que está ocurriendo debes entrar en la plataforma como moderador. Usa las credenciales: Usuario: {{credentials.username}}. Contraseña: {{credentials.password}}"
       },
       {
         "context": "No encuentro el reto dentro de la red social",
@@ -155,7 +155,7 @@
       },
       {
         "context": "En muista tunnuksia, joilla kirjaudun sosiaaliseen mediaan",
-        "clue": "Tutkiaksesi, mitä tapahtuu, sinun täytyy kirjautua alustalle moderaattorina. Käytä tunnuksia: Käyttäjänimi: {{credentials.username}}. Salasana: MintAI_mod"
+        "clue": "Tutkiaksesi, mitä tapahtuu, sinun täytyy kirjautua alustalle moderaattorina. Käytä tunnuksia: Käyttäjänimi: {{credentials.username}}. Salasana: {{credentials.password}}"
       },
       {
         "context": "En löydä haastetta sosiaalisesta mediasta",
@@ -229,7 +229,7 @@
       },
       {
         "context": "Ne sećam se podataka za prijavu na društvenu mrežu",
-        "clue": "Da bi istražio šta se dešava, moraš da se prijaviš na platformu kao moderator. Koristi sledeće podatke: Korisničko ime: {{credentials.username}}. Lozinka: MintAI_mod"
+        "clue": "Da bi istražio šta se dešava, moraš da se prijaviš na platformu kao moderator. Koristi sledeće podatke: Korisničko ime: {{credentials.username}}. Lozinka: {{credentials.password}}"
       },
       {
         "context": "Ne mogu da pronađem izazov na društvenoj mreži",

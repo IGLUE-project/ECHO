@@ -63,7 +63,7 @@ export const sr = {
     "messages": {
       "missionBrief": {
         "subject": "🛡️ Sumnjivi korisnici otkriveni na mreži ECHO",
-        "content": "Moderatore,\n\nMreža ECHO je otkrila više sumnjivih korisnika koji bi mogli biti botovi koji šire dezinformacije.\n\nKoristi sledeće podatke: Korisničko ime: {{credentials.username}}. Lozinka: MintAI_mod\n"
+        "content": "Moderatore,\n\nMreža ECHO je otkrila više sumnjivih korisnika koji bi mogli biti botovi koji šire dezinformacije.\n\nKoristi sledeće podatke: Korisničko ime: {{credentials.username}}. Lozinka: {{credentials.password}}\n"
       },
       "challenge1": {
         "subject": "👥 Sumnjivi nalozi identifikovani",
